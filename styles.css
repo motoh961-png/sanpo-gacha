@@ -1,0 +1,235 @@
+:root {
+  color-scheme: light;
+  --bg: #f7f3ea;
+  --ink: #181818;
+  --muted: #68645d;
+  --line: #181818;
+  --panel: #fffdf8;
+  --accent: #e86f31;
+  --accent-dark: #b7491d;
+  --green: #3d8765;
+  --shadow: 0 14px 34px rgba(24, 24, 24, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px 18px 92px;
+  background:
+    radial-gradient(circle at 16px 16px, rgba(24, 24, 24, 0.08) 1px, transparent 1.5px),
+    var(--bg);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button {
+  font: inherit;
+}
+
+.app {
+  width: min(100%, 440px);
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 9vw, 2.8rem);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--line);
+  cursor: pointer;
+}
+
+.icon-button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--line);
+}
+
+.icon-button span {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.direction-panel {
+  margin-top: 34px;
+}
+
+.label {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.direction-box {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 188px;
+  border: 4px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  box-shadow: var(--shadow), 8px 8px 0 var(--line);
+  font-size: clamp(3.8rem, 20vw, 6.8rem);
+  font-weight: 900;
+  line-height: 1;
+  text-align: center;
+}
+
+.direction-box.is-spinning {
+  animation: bump 180ms ease-in-out 2;
+}
+
+.draw-button,
+.secondary-button {
+  width: 100%;
+  min-height: 58px;
+  border: 3px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.draw-button {
+  margin-top: 28px;
+  background: var(--accent);
+  color: #fffdf8;
+  box-shadow: 6px 6px 0 var(--line);
+  font-size: 1.25rem;
+}
+
+.draw-button:active,
+.secondary-button:active {
+  transform: translate(3px, 3px);
+  box-shadow: 3px 3px 0 var(--line);
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.choices div {
+  display: grid;
+  place-items: center;
+  min-height: 42px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  font-size: clamp(0.78rem, 3.5vw, 0.95rem);
+  font-weight: 800;
+  text-align: center;
+}
+
+.route-tools {
+  margin-top: 30px;
+}
+
+.secondary-button {
+  background: var(--green);
+  color: #fffdf8;
+  box-shadow: 6px 6px 0 var(--line);
+}
+
+.secondary-button.is-recording {
+  background: var(--accent-dark);
+}
+
+.route-status {
+  margin: 14px 0 0;
+  min-height: 1.4em;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.route-list {
+  margin-top: 20px;
+  padding: 16px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 253, 248, 0.72);
+}
+
+.route-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--muted);
+}
+
+.route-summary strong {
+  color: var(--ink);
+  font-size: 1.4rem;
+}
+
+ol {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding-left: 22px;
+  max-height: 180px;
+  overflow: auto;
+}
+
+li {
+  color: var(--muted);
+  font-size: 0.86rem;
+  word-break: break-word;
+}
+
+.ad-banner {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  min-height: 64px;
+  border-top: 2px solid var(--line);
+  background: #ffffff;
+  color: var(--muted);
+  font-size: 0.84rem;
+  z-index: 10;
+}
+
+@keyframes bump {
+  50% {
+    transform: scale(1.02) rotate(-1deg);
+  }
+}
+
+@media (max-width: 360px) {
+  body {
+    padding-inline: 12px;
+  }
+
+  .choices {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
